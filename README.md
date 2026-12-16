@@ -95,6 +95,21 @@ The model wins in the paper's window, loses in the next two periods and ties in 
 
 The split into these four periods was chosen after I had seen the earlier par-yield results, which already showed 2009 to 2017 as the worst stretch. Treat it as post hoc.
 
+### A second split: 1994 to 2007, 2008 to 2015, 2016 to 2026 (2026-12-16)
+
+The four periods above were picked after seeing results. As a check, `scripts/subperiods.py` splits the same 394 long-sample forecasts at the policy turns instead: before the 2008 crisis, the zero-bound years to the first hike in December 2015, and after. Same model, same data (it checks the panel hash in `results/data_vintage.json`), periods by target month. Full tables for all three horizons: `results/robustness/subperiods.md`; figure: `results/robustness/fig_subperiods.png`.
+
+Nelson-Siegel AR(1) RMSE over random-walk RMSE, 12-month horizon:
+
+| Targets | Forecasts | 3m | 1y | 3y | 5y | 10y |
+|---|---|---|---|---|---|---|
+| 1994 to 2026 | 394 | 1.103 | 1.105 | 1.158 | 1.209 | 1.171 |
+| 1994 to 2007 | 168 | 1.051 | 1.034 | 1.071 | 1.150 | 1.198 |
+| 2008 to 2015 | 96 | 1.390 | 1.449 | 1.713 | 1.749 | 1.347 |
+| 2016 to 2026 | 130 | 1.009 | 1.020 | 0.984 | 0.975 | 1.019 |
+
+The model loses in 1994 to 2007 as a whole, by 3% to 20%, so its win in the paper's seven years does not hold over the first fourteen. The zero-bound years are the worst, as in the four-period split. In 2016 to 2026 it is within 3% of the random walk at each of these five maturities at 12 months, slightly ahead at 3 and 5 years. At 1 month it loses in every period at the 1, 3, 5 and 10 year maturities, and at 3 months only 2016 to 2026 favours it (0.903). The three periods tile the sample, which a test checks: their forecast counts add up to 394 and their squared errors to the full-sample total. Which split to show was still my choice, and neither changes the long-sample answer.
+
 ### Is it the model or the mean reversion?
 
 Three 12-month comparisons on the long sample separate the pieces (`results/fig_forecast_variants.png`).
